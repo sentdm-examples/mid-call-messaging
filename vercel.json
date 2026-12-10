@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:vercel",
+  "functions": {
+    "api/server.js": {
+      "maxDuration": "max",
+      "includeFiles": "{dist/**,ui/**,templates/*.json}"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/server" }]
+}
