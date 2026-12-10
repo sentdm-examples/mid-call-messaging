@@ -1,0 +1,51 @@
+{
+  "name": "mid-call-messaging",
+  "version": "1.0.0",
+  "description": "A Sent voice agent that texts a verification code and a link to the caller during the call, built with TypeScript",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/main.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "demo": "tsx scripts/demo.ts",
+    "cli": "tsx --env-file-if-exists=.env scripts/cli.ts",
+    "setup:agent": "tsx --env-file-if-exists=.env scripts/cli.ts agent create",
+    "setup:number": "tsx --env-file-if-exists=.env scripts/cli.ts number",
+    "setup:templates": "tsx --env-file-if-exists=.env scripts/cli.ts templates",
+    "setup:webhook": "tsx --env-file-if-exists=.env scripts/cli.ts webhook",
+    "doctor": "tsx --env-file-if-exists=.env scripts/cli.ts doctor",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json && tsc --noEmit -p tests/tsconfig.json",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "lint": "biome lint .",
+    "lint:prose": "tsx scripts/lint-prose.ts",
+    "audit:deps": "npm audit --audit-level=high",
+    "check": "npm run typecheck && npm run lint && npm run lint:prose && npm test && npm run audit:deps",
+    "build:vercel": "tsx scripts/build-vercel.ts"
+  },
+  "dependencies": {
+    "@sentdm/sentdm": "^0.55.0",
+    "@sentdm/voice-agents": "^0.2.0",
+    "@vercel/functions": "^3.12.3",
+    "better-sqlite3": "^13.2.0",
+    "pg": "^8.23.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@sentdm/voice-client": "^0.3.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.6"
+  }
+}

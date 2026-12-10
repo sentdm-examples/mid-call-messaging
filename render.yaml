@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: mid-call-messaging
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: SENT_DM_API_KEY
+        sync: false
+      - key: SENT_VOICE_AGENT_ID
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: SUPPORT_LINE_NUMBER
+        sync: false
+      - key: LLM_PROVIDER
+        value: anthropic
+      - key: BUSINESS_NAME
+        value: Brightline Fiber
+      - key: HTTP_HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"

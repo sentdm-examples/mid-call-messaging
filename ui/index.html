@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brightline Fiber help desk</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the dashboard</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">BF</span>
+        <span id="business">Brightline Fiber</span>
+        <span class="tag">Admin</span>
+      </div>
+      <div class="top-actions">
+        <span id="mode" class="mode"></span>
+        <button type="button" id="signout" class="btn btn-ghost btn-sm" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <section class="band pad hero compact" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Help desk line</p>
+        <h1 id="title" class="mt-14">Calls and texts</h1>
+      </div>
+      <p class="lede">The voice agent answers calls about an outage or a bill. The caller says the account number and the mobile number on the account. For a bill, the agent then texts a 6 digit code to the number on file, and after the caller reads it back, a link. This page shows each call as a timeline of what happened, with the texts and their delivery status. No transcript is stored.</p>
+    </section>
+
+    <div class="tabnav" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+      <button type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1">Calls</button>
+      <button type="button" role="tab" id="tab-readiness" aria-controls="panel-readiness" aria-selected="false" tabindex="-1">Readiness</button>
+      <button type="button" role="tab" id="tab-webcall" aria-controls="panel-webcall" aria-selected="false" tabindex="-1">Call from your browser</button>
+    </div>
+
+    <section class="band pad" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section-title">
+        <h2>Overview</h2>
+      </div>
+      <div class="stats" id="overview-main" aria-live="polite">
+        <div class="stat"><span id="stat-calls">0</span><small>Calls, last 24 hours</small></div>
+        <div class="stat good"><span id="stat-verified">0</span><small>Codes verified</small></div>
+        <div class="stat"><span id="stat-transferred">0</span><small>Transfers to support</small></div>
+        <div class="stat good"><span id="stat-delivered">0</span><small>Texts delivered</small></div>
+      </div>
+      <div class="stats small">
+        <div class="stat"><span id="stat-active">0</span><small>Live calls</small></div>
+        <div class="stat warn" id="stat-flagged-card"><span id="stat-flagged">0</span><small>Flagged calls</small></div>
+        <div class="stat"><span id="stat-links">0</span><small>Links texted</small></div>
+        <div class="stat warn" id="stat-failed-card"><span id="stat-failed">0</span><small>Texts failed</small></div>
+      </div>
+      <p class="note">A call is flagged when the caller read three wrong codes. The agent then transfers the call to the support line.</p>
+    </section>
+
+    <section class="band pad" id="panel-calls" role="tabpanel" aria-labelledby="tab-calls" hidden>
+      <div class="section-title">
+        <h2>Calls</h2>
+        <nav class="tabs" id="call-filters" aria-label="Filter calls"></nav>
+      </div>
+      <div id="calls" aria-live="polite"><p class="muted">Loading calls.</p></div>
+    </section>
+
+    <section class="band pad" id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" hidden>
+      <div class="section-title">
+        <h2>Readiness</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="recheck">Check again</button>
+      </div>
+      <div class="card pad" id="readiness-body" aria-live="polite">
+        <p class="muted">Checking the setup.</p>
+      </div>
+    </section>
+
+    <section class="band pad" id="panel-webcall" role="tabpanel" aria-labelledby="tab-webcall" hidden>
+      <div class="section-title">
+        <h2>Call from your browser</h2>
+      </div>
+      <div class="card pad webcall">
+        <dl class="webcall-line">
+          <div><dt>Number</dt><dd id="webcall-number">Loading</dd></div>
+          <div><dt>Status</dt><dd id="webcall-status" class="webcall-status" role="status" aria-live="polite" data-state="idle">Loading</dd></div>
+        </dl>
+        <div class="webcall-actions">
+          <button type="button" id="webcall-call" class="btn btn-primary" disabled>Call</button>
+          <button type="button" id="webcall-hangup" class="btn btn-ghost" disabled>Hang up</button>
+        </div>
+        <ul class="webcall-notes muted">
+          <li>Allow the microphone when the browser asks.</li>
+          <li>Say the account number and the mobile number on the account, then read the code that arrives by text. Use headphones so the microphone does not hear the speaker.</li>
+          <li>A call from the browser costs a few cents from the Sent balance.</li>
+          <li>Speak in short sentences and pause after each one.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="call-dialog" aria-labelledby="call-title">
+    <div class="dialog-head">
+      <h2 id="call-title">Call details</h2>
+      <button type="button" class="icon-btn" id="call-close">Close</button>
+    </div>
+    <div class="dialog-body" id="call-body"></div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

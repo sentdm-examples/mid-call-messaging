@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1792" width="1260" height="1792" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" role="img" aria-label="Sequence of one call: Sent answers, the agent asks for the account number and the mobile number, the server captures the digits, reads each number back for a yes or no, refuses requests for an account number or password, texts a verification code to the number on file, checks the digits the caller reads in code, texts the bill link, and ends the call; status polling and webhooks update the timeline">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#266df0"/></marker></defs>
+<rect width="1260" height="1792" fill="#fdfcfc"/>
+<rect x="16" y="104" width="1228" height="148" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="128" r="15" fill="#130f0c"/><text x="46" y="133" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">1</text>
+<text x="72" y="133" fill="#130f0c" font-weight="600">Call</text>
+<rect x="16" y="262" width="1228" height="544" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="286" r="15" fill="#130f0c"/><text x="46" y="291" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">2</text>
+<text x="72" y="291" fill="#130f0c" font-weight="600">Identify</text>
+<rect x="16" y="816" width="1228" height="148" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="840" r="15" fill="#130f0c"/><text x="46" y="845" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">3</text>
+<text x="72" y="845" fill="#130f0c" font-weight="600">Refuse</text>
+<rect x="16" y="974" width="1228" height="456" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="998" r="15" fill="#130f0c"/><text x="46" y="1003" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">4</text>
+<text x="72" y="1003" fill="#130f0c" font-weight="600">Verify</text>
+<rect x="16" y="1440" width="1228" height="104" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="1464" r="15" fill="#130f0c"/><text x="46" y="1469" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">5</text>
+<text x="72" y="1469" fill="#130f0c" font-weight="600">Link</text>
+<rect x="16" y="1554" width="1228" height="60" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="1578" r="15" fill="#130f0c"/><text x="46" y="1583" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">6</text>
+<text x="72" y="1583" fill="#130f0c" font-weight="600">End</text>
+<rect x="16" y="1624" width="1228" height="148" rx="12" fill="#f3f5fb"/>
+<circle cx="46" cy="1648" r="15" fill="#130f0c"/><text x="46" y="1653" text-anchor="middle" fill="#fdfcfc" font-weight="700" font-size="15">7</text>
+<text x="72" y="1653" fill="#130f0c" font-weight="600">Record</text>
+<line x1="190" y1="76" x2="190" y2="1778" stroke="#c9c6c4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="470" y1="76" x2="470" y2="1778" stroke="#c9c6c4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="760" y1="76" x2="760" y2="1778" stroke="#c9c6c4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="990" y1="76" x2="990" y2="1778" stroke="#c9c6c4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="1150" y1="76" x2="1150" y2="1778" stroke="#c9c6c4" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="135.0" y="24" width="110" height="46" rx="12" fill="#130f0c"/><text x="190" y="53" text-anchor="middle" fill="#fdfcfc" font-weight="600">Caller</text>
+<rect x="415.0" y="24" width="110" height="46" rx="12" fill="#130f0c"/><text x="470" y="53" text-anchor="middle" fill="#fdfcfc" font-weight="600">Sent</text>
+<rect x="675.0" y="24" width="170" height="46" rx="12" fill="#130f0c"/><text x="760" y="53" text-anchor="middle" fill="#fdfcfc" font-weight="600">Voice agent app</text>
+<rect x="920.0" y="24" width="140" height="46" rx="12" fill="#130f0c"/><text x="990" y="53" text-anchor="middle" fill="#fdfcfc" font-weight="600">Language model</text>
+<rect x="1095.0" y="24" width="110" height="46" rx="12" fill="#130f0c"/><text x="1150" y="53" text-anchor="middle" fill="#fdfcfc" font-weight="600">Database</text>
+<line x1="196" y1="148" x2="464" y2="148" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="140" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Dials the Sent number</text>
+<line x1="476" y1="192" x2="754" y2="192" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="184" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">session.start, caller ID only logged</text>
+<line x1="754" y1="236" x2="476" y2="236" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="228" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Greeting, asks for the account number</text>
+<line x1="196" y1="306" x2="464" y2="306" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="298" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Says the account number</text>
+<line x1="476" y1="350" x2="754" y2="350" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="342" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said, digits stay on the server</text>
+<line x1="754" y1="394" x2="476" y2="394" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="386" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Reads it back, asks yes or no</text>
+<line x1="196" y1="438" x2="464" y2="438" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="430" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Says yes</text>
+<line x1="476" y1="482" x2="754" y2="482" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="474" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said</text>
+<line x1="754" y1="526" x2="476" y2="526" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="518" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Asks for the mobile number</text>
+<line x1="196" y1="570" x2="464" y2="570" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="562" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Says the mobile number</text>
+<line x1="476" y1="614" x2="754" y2="614" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="606" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said, digits stay on the server</text>
+<line x1="754" y1="658" x2="476" y2="658" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="650" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Reads back the last 4 digits, yes or no</text>
+<line x1="196" y1="702" x2="464" y2="702" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="694" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Says yes</text>
+<line x1="476" y1="746" x2="754" y2="746" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="738" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said</text>
+<line x1="766" y1="790" x2="1144" y2="790" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="955.0" y="782" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Compares last 10 digits, 3 tries</text>
+<line x1="196" y1="860" x2="464" y2="860" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="852" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Asks for an account number or password</text>
+<line x1="476" y1="904" x2="754" y2="904" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="896" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said</text>
+<line x1="754" y1="948" x2="476" y2="948" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="940" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Server refuses, 4th request ends the call</text>
+<line x1="196" y1="1018" x2="464" y2="1018" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="1010" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Asks about a bill</text>
+<line x1="476" y1="1062" x2="754" y2="1062" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="1054" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said</text>
+<line x1="766" y1="1106" x2="984" y2="1106" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="875.0" y="1098" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Turn with the tool list</text>
+<line x1="984" y1="1150" x2="766" y2="1150" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="875.0" y="1142" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">send_verification_code</text>
+<line x1="766" y1="1194" x2="1144" y2="1194" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="955.0" y="1186" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Stores only an HMAC</text>
+<line x1="754" y1="1238" x2="476" y2="1238" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="1230" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Template message to the number on file</text>
+<line x1="464" y1="1282" x2="196" y2="1282" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="1274" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">The code arrives by text</text>
+<line x1="196" y1="1326" x2="464" y2="1326" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="1318" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Reads the digits aloud</text>
+<line x1="476" y1="1370" x2="754" y2="1370" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="1362" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">user.said, digits stay on the server</text>
+<line x1="766" y1="1414" x2="1144" y2="1414" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="955.0" y="1406" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Constant time check, 3 wrong reads</text>
+<line x1="754" y1="1484" x2="476" y2="1484" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="1476" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Signed bill link, only after verified</text>
+<line x1="464" y1="1528" x2="196" y2="1528" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="330.0" y="1520" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">The link arrives by text</text>
+<line x1="754" y1="1598" x2="476" y2="1598" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="615.0" y="1590" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Goodbye and hangup, or transfer to support</text>
+<line x1="754" y1="1668" x2="476" y2="1668" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="1660" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Polls Sent for text status</text>
+<line x1="476" y1="1712" x2="754" y2="1712" stroke="#266df0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="615.0" y="1704" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Status webhook, optional</text>
+<line x1="766" y1="1756" x2="1144" y2="1756" stroke="#266df0" stroke-width="2" marker-end="url(#a)"/>
+<text x="955.0" y="1748" text-anchor="middle" fill="#130f0c" stroke="#f3f5fb" stroke-width="5" paint-order="stroke">Timeline events, masked numbers</text>
+</svg>

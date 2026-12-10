@@ -1,0 +1,38 @@
+{
+  "name": "verification_code",
+  "category": "AUTHENTICATION",
+  "language": "en_US",
+  "definition": {
+    "body": {
+      "sms": {
+        "type": "text",
+        "template": "Your verification code is {{0:variable}}. It expires in 5 minutes. Reply STOP to opt out.",
+        "variables": [
+          {
+            "id": 0,
+            "name": "code",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "482913" }
+          }
+        ]
+      },
+      "whatsapp": {
+        "type": "text",
+        "template": "{{0:variable}} is your verification code.",
+        "variables": [
+          {
+            "id": 0,
+            "name": "code",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "482913" }
+          }
+        ]
+      }
+    },
+    "authenticationConfig": {
+      "addSecurityRecommendation": true,
+      "codeExpirationMinutes": 5
+    },
+    "definitionVersion": "1.0"
+  }
+}

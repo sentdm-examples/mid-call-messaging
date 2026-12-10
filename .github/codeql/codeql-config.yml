@@ -1,0 +1,4 @@
+name: Mid-call messaging CodeQL configuration
+paths-ignore:
+  - tests
+  - ui/vendor

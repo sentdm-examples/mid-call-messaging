@@ -1,0 +1,10 @@
+*.tsbuildinfo
+.env
+AGENTS.md
+CLAUDE.md
+customers.json
+data/
+dist
+node_modules
+.vercel
+public
