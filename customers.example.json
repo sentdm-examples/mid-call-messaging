@@ -1,0 +1,27 @@
+[
+  {
+    "accountNumber": "50010001",
+    "name": "Grace Holloway",
+    "phone": "+14155550151",
+    "plan": "Fiber 500",
+    "outageArea": "Lakeside",
+    "balanceDue": "42.50"
+  },
+  {
+    "accountNumber": "50010002",
+    "name": "Noah Fischer",
+    "phone": "+14155550152",
+    "plan": "Fiber Gigabit",
+    "outageArea": "Old Mill",
+    "balanceDue": "0.00",
+    "outageActive": true
+  },
+  {
+    "accountNumber": "50010003",
+    "name": "Rosa Delgado",
+    "phone": "+14155550153",
+    "plan": "Fiber 300",
+    "outageArea": "Birch Hollow",
+    "balanceDue": "118.07"
+  }
+]
