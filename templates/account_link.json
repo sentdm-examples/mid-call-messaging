@@ -1,0 +1,40 @@
+{
+  "name": "account_link",
+  "category": "UTILITY",
+  "language": "en_US",
+  "definition": {
+    "body": {
+      "multiChannel": {
+        "type": "text",
+        "template": "Hi {{0:variable}}, as promised on your call, here is your {{1:variable}} from {{2:variable}}: {{3:variable}} Thank you for calling.",
+        "variables": [
+          {
+            "id": 0,
+            "name": "customer_name",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "Dana" }
+          },
+          {
+            "id": 1,
+            "name": "link_label",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "bill summary" }
+          },
+          {
+            "id": 2,
+            "name": "business_name",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "Brightline Fiber" }
+          },
+          {
+            "id": 3,
+            "name": "link",
+            "type": "variable",
+            "props": { "variableType": "text", "sample": "https://brightline.example/bill/1001" }
+          }
+        ]
+      }
+    },
+    "definitionVersion": "1.0"
+  }
+}

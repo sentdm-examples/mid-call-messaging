@@ -1,0 +1,12 @@
+node_modules
+data
+customers.json
+.env
+.env.*
+!.env.example
+.git
+.github
+docs
+tests
+*.md
+*.tsbuildinfo
