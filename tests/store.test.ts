@@ -198,6 +198,17 @@ describe('webhook events', () => {
     assert.equal(await store.claimWebhookEvent('evt_2', NOW + 1), true);
   });
 
+  test('a released event id can be claimed again without releasing other events', async () => {
+    await store.claimWebhookEvent('evt_retry', NOW);
+    await store.claimWebhookEvent('evt_keep', NOW);
+    await store.releaseWebhookEvent('evt_retry');
+    await store.releaseWebhookEvent('evt_retry');
+    await store.releaseWebhookEvent('evt_absent');
+    assert.equal(await store.claimWebhookEvent('evt_retry', NOW + 1), true);
+    assert.equal(await store.claimWebhookEvent('evt_retry', NOW + 2), false);
+    assert.equal(await store.claimWebhookEvent('evt_keep', NOW + 2), false);
+  });
+
   test('old claims and rate rows are pruned after a day', async () => {
     await store.claimWebhookEvent('evt_old', NOW - 2 * 86_400_000);
     await store.claimRates([{ key: 'k', limit: 1, windowMs: null }], NOW - 2 * 86_400_000);

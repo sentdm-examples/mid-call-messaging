@@ -193,6 +193,8 @@ export interface Store {
 
   /** True the first time an event id is seen, false for a repeat. */
   claimWebhookEvent(id: string, now: number): Promise<boolean>;
+  /** Releases an event id after processing failed so the provider can retry it. */
+  releaseWebhookEvent(id: string): Promise<void>;
   /** Deletes rate counters and webhook ids older than a day. */
   prune(now: number): Promise<void>;
   close(): Promise<void>;

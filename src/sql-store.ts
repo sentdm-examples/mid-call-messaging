@@ -560,6 +560,10 @@ export class SqlStore implements Store {
     return (await this.backend.run('INSERT INTO webhook_events (id, seen_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING', [id, now])) === 1;
   }
 
+  async releaseWebhookEvent(id: string): Promise<void> {
+    await this.backend.run('DELETE FROM webhook_events WHERE id = ?', [id]);
+  }
+
   async prune(now: number): Promise<void> {
     await this.backend.run('DELETE FROM rate_events WHERE "at" < ?', [now - DAY_MS]);
     await this.backend.run('DELETE FROM webhook_events WHERE seen_at < ?', [now - DAY_MS]);
