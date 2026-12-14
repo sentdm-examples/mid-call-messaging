@@ -156,6 +156,74 @@ describe('failed sends', () => {
   });
 });
 
+
+describe('internal failures before a send', () => {
+  for (const method of ['countTexts', 'beginText'] as const) {
+    test(`a code ${method} failure restores the earlier code and refundable limits`, async (t) => {
+      let next = 100_000;
+      h = await createHarness({ randomInt: () => next++ });
+      callId = await startCall(h);
+      await h.services.texts.sendCode(callId, ELENA.id);
+      const first = h.messenger.lastCode() ?? '';
+      const keys = [`call-code:${callId}`, `num-code:${ELENA.id}`];
+      const before = await Promise.all(keys.map((key) => h.store.countRates(key, 3_600_000, h.clock.now())));
+      t.mock.method(h.store, method, async () => { throw new Error('database unavailable'); });
+
+      assert.deepEqual(await h.services.texts.sendCode(callId, ELENA.id), { kind: 'failed', cause: 'internal' });
+      assert.equal(h.messenger.sent.length, 1);
+      assert.equal((await h.services.verification.check(callId, first)).kind, 'verified');
+      assert.deepEqual(await Promise.all(keys.map((key) => h.store.countRates(key, 3_600_000, h.clock.now()))), before);
+    });
+
+    test(`a link ${method} failure returns its refundable limits`, async (t) => {
+      t.mock.method(h.store, method, async () => { throw new Error('database unavailable'); });
+      assert.deepEqual(await h.services.texts.sendLink(callId, TOM.id, 'outage_status'), { kind: 'failed', cause: 'internal' });
+      assert.equal(h.messenger.sent.length, 0);
+      for (const key of [`call-link:${callId}`, `num-link:${TOM.id}`]) {
+        assert.equal(await h.store.countRates(key, 3_600_000, h.clock.now()), 0);
+      }
+    });
+  }
+
+  test('a failure while issuing a code returns its refundable limits', async (t) => {
+    t.mock.method(h.services.verification, 'issue', async () => { throw new Error('database unavailable'); });
+    assert.deepEqual(await h.services.texts.sendCode(callId, ELENA.id), { kind: 'failed', cause: 'internal' });
+    for (const key of [`call-code:${callId}`, `num-code:${ELENA.id}`]) {
+      assert.equal(await h.store.countRates(key, 3_600_000, h.clock.now()), 0);
+    }
+  });
+
+  test('a write failure after a request starts keeps the new code and its places', async (t) => {
+    t.mock.method(h.store, 'finishText', async () => { throw new Error('database unavailable'); });
+    assert.deepEqual(await h.services.texts.sendCode(callId, ELENA.id), { kind: 'failed', cause: 'internal' });
+    assert.equal(h.messenger.sent.length, 1);
+    assert.equal(await h.store.countRates(`call-code:${callId}`, 3_600_000, h.clock.now()), 1);
+    assert.equal((await h.services.verification.check(callId, h.messenger.lastCode() ?? '')).kind, 'verified');
+  });
+
+  test('a cleanup failure does not prevent releasing the other resource', async (t) => {
+    t.mock.method(h.store, 'countTexts', async () => { throw new Error('database unavailable'); });
+    t.mock.method(h.services.verification, 'void', async () => { throw new Error('database unavailable'); });
+    assert.deepEqual(await h.services.texts.sendCode(callId, ELENA.id), { kind: 'failed', cause: 'internal' });
+    assert.equal(await h.store.countRates(`call-code:${callId}`, 3_600_000, h.clock.now()), 0);
+    assert.ok(h.logs.includes('Cleanup after an unsent text failed.'));
+  });
+
+  test('a link write failure after a request starts keeps its places', async (t) => {
+    t.mock.method(h.store, 'finishText', async () => { throw new Error('database unavailable'); });
+    assert.deepEqual(await h.services.texts.sendLink(callId, TOM.id, 'outage_status'), { kind: 'failed', cause: 'internal' });
+    assert.equal(h.messenger.sent.length, 1);
+    assert.equal(await h.store.countRates(`call-link:${callId}`, 3_600_000, h.clock.now()), 1);
+  });
+
+  test('an ambiguous send keeps the code and its refundable limits', async () => {
+    h.messenger.outcomes = [timeout(), timeout(), timeout()];
+    assert.equal((await h.services.texts.sendCode(callId, ELENA.id)).kind, 'unconfirmed');
+    assert.equal(await h.store.countRates(`call-code:${callId}`, 3_600_000, h.clock.now()), 1);
+    assert.equal((await h.services.verification.check(callId, h.messenger.lastCode() ?? '')).kind, 'verified');
+  });
+});
+
 describe('sendLink', () => {
   test('the outage link needs only the account, and goes to the number on file with the four template variables', async () => {
     const outcome = await h.services.texts.sendLink(callId, TOM.id, 'outage_status');

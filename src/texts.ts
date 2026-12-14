@@ -1,7 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import { firstName } from './customers';
 import { buildLink, LINK_KINDS, type LinkKind } from './links';
-import type { LimitReason, Limits } from './limits';
+import type { LimitClaim, LimitReason, Limits } from './limits';
 import { type Messenger, MessengerError, type TextRequest } from './messenger-types';
 import { maskPhone } from './phone';
 import type { Clock, CustomerRecord, Logger, Store, TextKind } from './store';
@@ -69,23 +69,28 @@ export class TextService {
   /** Issues a code and texts it. The code leaves this method only inside the request to the messenger. */
   async sendCode(callId: string, customerId: string): Promise<SendOutcome> {
     const { store, limits, verification } = this.options;
+    let claim: LimitClaim | undefined;
+    let codeId: string | undefined;
+    let started = false;
     try {
       const customer = await store.getCustomer(customerId);
       if (!customer) return { kind: 'refused', reason: 'unknown_customer' };
       if (await verification.isVerified(callId, customer.id)) return { kind: 'refused', reason: 'verified' };
       if (await verification.isLocked(callId)) return { kind: 'refused', reason: 'locked' };
 
-      const claim = await limits.claimCode(callId, customer.id);
-      if (!claim.ok) {
-        await store.addEvent(callId, 'limit_reached', { which: claim.reason }, this.options.clock());
-        return { kind: 'refused', reason: claim.reason };
+      const result = await limits.claimCode(callId, customer.id);
+      if (!result.ok) {
+        await store.addEvent(callId, 'limit_reached', { which: result.reason }, this.options.clock());
+        return { kind: 'refused', reason: result.reason };
       }
+      claim = result.claim;
       const issue = await verification.issue(callId, customer.id);
       if (!issue.ok) {
-        await limits.release(claim.claim);
+        await limits.release(result.claim);
         return { kind: 'refused', reason: issue.reason };
       }
 
+      codeId = issue.issued.codeId;
       const sequence = (await store.countTexts(callId, 'code', null)) + 1;
       const outcome = await this.deliver({
         callId,
@@ -95,14 +100,15 @@ export class TextService {
         template: this.options.templates.verificationCode,
         parameters: Object.fromEntries(this.options.verificationParams.map((name) => [name, issue.issued.code])),
         idempotencyKey: `mcm-${callId}-code-${sequence}`,
-      });
+      }, () => { started = true; });
       if (outcome.kind === 'failed') {
         await verification.void(issue.issued.codeId);
-        await limits.release(claim.claim);
+        await limits.release(result.claim);
       }
       await store.addEvent(callId, 'code_sent', { to: maskPhone(customer.phone), outcome: outcome.kind, ...(outcome.kind === 'failed' ? { cause: outcome.cause } : {}) }, this.options.clock());
       return outcome;
     } catch (error) {
+      if (!started) await this.releaseUnsent(claim, codeId);
       this.options.log.warn(`Sending a code failed on call ${callId}: ${error instanceof Error ? error.name : 'unknown error'}`);
       return { kind: 'failed', cause: 'internal' };
     }
@@ -111,6 +117,8 @@ export class TextService {
   /** Texts a link of an allowed kind. A kind that needs a verified caller is refused before anything is sent. */
   async sendLink(callId: string, customerId: string, kind: LinkKind): Promise<SendOutcome> {
     const { store, limits, verification } = this.options;
+    let claim: LimitClaim | undefined;
+    let started = false;
     try {
       const customer = await store.getCustomer(customerId);
       if (!customer) return { kind: 'refused', reason: 'unknown_customer' };
@@ -119,12 +127,13 @@ export class TextService {
         return { kind: 'refused', reason: 'not_verified' };
       }
 
-      const claim = await limits.claimLink(callId, customer.id);
-      if (!claim.ok) {
-        await store.addEvent(callId, 'limit_reached', { which: claim.reason }, this.options.clock());
-        return { kind: 'refused', reason: claim.reason };
+      const result = await limits.claimLink(callId, customer.id);
+      if (!result.ok) {
+        await store.addEvent(callId, 'limit_reached', { which: result.reason }, this.options.clock());
+        return { kind: 'refused', reason: result.reason };
       }
 
+      claim = result.claim;
       const sequence = (await store.countTexts(callId, 'link', kind)) + 1;
       const outcome = await this.deliver({
         callId,
@@ -139,14 +148,23 @@ export class TextService {
           [LINK_PARAMETERS.link]: buildLink(kind, customer, this.options, this.options.clock()),
         },
         idempotencyKey: `mcm-${callId}-link-${kind}-${sequence}`,
-      });
-      if (outcome.kind === 'failed') await limits.release(claim.claim);
+      }, () => { started = true; });
+      if (outcome.kind === 'failed') await limits.release(result.claim);
       await store.addEvent(callId, 'link_sent', { linkKind: kind, to: maskPhone(customer.phone), outcome: outcome.kind, ...(outcome.kind === 'failed' ? { cause: outcome.cause } : {}) }, this.options.clock());
       return outcome;
     } catch (error) {
+      if (!started) await this.releaseUnsent(claim);
       this.options.log.warn(`Sending a link failed on call ${callId}: ${error instanceof Error ? error.name : 'unknown error'}`);
       return { kind: 'failed', cause: 'internal' };
     }
+  }
+
+  private async releaseUnsent(claim: LimitClaim | undefined, codeId?: string): Promise<void> {
+    const work: Promise<void>[] = [];
+    if (codeId) work.push(this.options.verification.void(codeId));
+    if (claim) work.push(this.options.limits.release(claim));
+    const results = await Promise.allSettled(work);
+    if (results.some((result) => result.status === 'rejected')) this.options.log.warn('Cleanup after an unsent text failed.');
   }
 
   /**
@@ -161,7 +179,7 @@ export class TextService {
     template: string;
     parameters: Record<string, string>;
     idempotencyKey: string;
-  }): Promise<SendOutcome> {
+  }, onSend: () => void): Promise<SendOutcome> {
     const { store, messenger, clock, log } = this.options;
     const lastTwo = input.customer.phone.slice(-2);
     const request: TextRequest = {
@@ -178,6 +196,7 @@ export class TextService {
         clock(),
       );
       try {
+        onSend();
         const accepted = await messenger.sendText(request);
         await store.finishText(input.idempotencyKey, { status: 'accepted', messageId: accepted.messageId });
         return { kind: 'sent', lastTwo };
