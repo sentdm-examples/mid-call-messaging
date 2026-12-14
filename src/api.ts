@@ -385,16 +385,21 @@ export function createApi(deps: ApiDeps): Api {
     if (!isObject(event)) return failure(400, 'The webhook body must be a JSON object.', 'bad_json');
     if (!(await store.claimWebhookEvent(headers.eventId, clock()))) return json({ received: true, duplicate: true });
 
-    const name = typeof event.event === 'string' ? event.event : '';
-    const payload = isObject(event.payload) ? event.payload : {};
-    if (name.startsWith('message.') && name !== 'message.received') {
-      const messageId = typeof payload.message_id === 'string' ? payload.message_id : '';
-      const status = (typeof payload.message_status === 'string' && payload.message_status ? payload.message_status : name.slice('message.'.length)).toLowerCase();
-      const price = typeof payload.price === 'number' && Number.isFinite(payload.price) ? payload.price : null;
-      const reasonText = typeof payload.reason === 'string' && payload.reason ? payload.reason : null;
-      const reasonCode = typeof payload.reason_code === 'string' && payload.reason_code ? payload.reason_code : null;
-      const reason = reasonText && reasonCode ? `${reasonCode}: ${reasonText}` : reasonText;
-      if (messageId) await store.recordTextStatus(messageId, status, price, reason);
+    try {
+      const name = typeof event.event === 'string' ? event.event : '';
+      const payload = isObject(event.payload) ? event.payload : {};
+      if (name.startsWith('message.') && name !== 'message.received') {
+        const messageId = typeof payload.message_id === 'string' ? payload.message_id : '';
+        const status = (typeof payload.message_status === 'string' && payload.message_status ? payload.message_status : name.slice('message.'.length)).toLowerCase();
+        const price = typeof payload.price === 'number' && Number.isFinite(payload.price) ? payload.price : null;
+        const reasonText = typeof payload.reason === 'string' && payload.reason ? payload.reason : null;
+        const reasonCode = typeof payload.reason_code === 'string' && payload.reason_code ? payload.reason_code : null;
+        const reason = reasonText && reasonCode ? `${reasonCode}: ${reasonText}` : reasonText;
+        if (messageId && !(await store.recordTextStatus(messageId, status, price, reason))) services.log.warn('A webhook status has no matching text.');
+      }
+    } catch (error) {
+      await store.releaseWebhookEvent(headers.eventId);
+      throw error;
     }
     return json({ received: true });
   }

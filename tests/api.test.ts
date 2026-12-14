@@ -287,6 +287,26 @@ describe('the Sent webhook', () => {
     assert.equal((await h.store.getText(textIds[0]))?.status, 'sent');
   });
 
+  test('a failed status write releases the event id so the delivery can be retried', async () => {
+    const h = await webHarness();
+    const { textIds, messageIds } = await recordCall(h);
+    const record = h.store.recordTextStatus.bind(h.store);
+    let writes = 0;
+    h.store.recordTextStatus = async (...args) => {
+      if (writes++ === 0) throw new Error('connection terminated');
+      return record(...args);
+    };
+    const event = messageEvent(messageIds[1], 'delivered');
+    assert.equal((await h.webhook(event, { id: 'evt_retry' })).status, 500);
+    assert.equal((await h.store.getText(textIds[1]))?.status, 'accepted');
+    const retry = await h.webhook(event, { id: 'evt_retry' });
+    assert.equal(retry.status, 200);
+    assert.deepEqual(await body(retry), { received: true });
+    assert.equal((await h.store.getText(textIds[1]))?.status, 'delivered');
+    assert.deepEqual(await body(await h.webhook(event, { id: 'evt_retry' })), { received: true, duplicate: true });
+    assert.equal(writes, 2);
+  });
+
   test('a replayed event id changes nothing and is answered 200', async () => {
     const h = await webHarness();
     const { messageIds } = await recordCall(h);
