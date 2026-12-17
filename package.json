@@ -27,7 +27,7 @@
     "build:vercel": "tsx scripts/build-vercel.ts"
   },
   "dependencies": {
-    "@sentdm/sentdm": "^0.55.0",
+    "@sentdm/sentdm": "^0.57.0",
     "@sentdm/voice-agents": "^0.2.0",
     "@vercel/functions": "^3.12.3",
     "better-sqlite3": "^13.2.0",
@@ -35,14 +35,14 @@
     "ws": "^8.23.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.11",
     "@sentdm/voice-client": "^0.3.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.13.0",
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
     "esbuild": "^0.28.2",
-    "tsx": "^4.19.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "overrides": {
