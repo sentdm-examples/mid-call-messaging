@@ -29,7 +29,7 @@
   "dependencies": {
     "@sentdm/sentdm": "^0.55.0",
     "@sentdm/voice-agents": "^0.2.0",
-    "@vercel/functions": "^3.12.3",
+    "@vercel/functions": "^4.0.0",
     "better-sqlite3": "^13.2.0",
     "pg": "^8.23.1",
     "ws": "^8.23.2"
