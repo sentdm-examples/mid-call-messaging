@@ -252,6 +252,42 @@ describe('a verified caller and a failed resend', () => {
     assert.equal((await h.services.verification.check(callId, delivered)).kind, 'verified');
   });
 
+  const breakOnce = (method: 'countTexts' | 'beginText' | 'finishText', call = 1) => {
+    const real = h.store[method].bind(h.store) as (...args: unknown[]) => Promise<never>;
+    let calls = 0;
+    h.store[method] = async (...args: unknown[]) => {
+      if (++calls === call) throw new Error('connection terminated');
+      return real(...args);
+    };
+  };
+  const places = async (kind: 'code' | 'link') => [await h.store.countRates(`call-${kind}:${callId}`, 3_600_000, h.clock.now()), await h.store.countRates(`num-${kind}:${ELENA.id}`, 3_600_000, h.clock.now())];
+
+  for (const method of ['countTexts', 'beginText', 'finishText'] as const) {
+    test(`when ${method} throws and no new code went out, the earlier code still works and the limit places come back`, async () => {
+      await h.services.texts.sendCode(callId, ELENA.id);
+      const delivered = h.messenger.lastCode() ?? '';
+      if (method === 'finishText') h.messenger.outcomes = [rejected()];
+      breakOnce(method);
+      assert.deepEqual(await h.services.texts.sendCode(callId, ELENA.id), { kind: 'failed', cause: 'internal' });
+      assert.deepEqual(await places('code'), [1, 1]);
+      assert.equal((await h.services.verification.check(callId, delivered)).kind, 'verified');
+    });
+  }
+
+  test('when the store throws after a try that may have reached Sent, the new code and its places stay', async () => {
+    h.messenger.outcomes = [timeout()];
+    breakOnce('beginText', 2);
+    assert.equal((await h.services.texts.sendCode(callId, ELENA.id)).kind, 'failed');
+    assert.deepEqual(await places('code'), [1, 1]);
+    assert.equal((await h.services.verification.check(callId, h.messenger.lastCode() ?? '')).kind, 'verified');
+  });
+
+  test('a link that fails before it is sent gives its places back', async () => {
+    breakOnce('countTexts');
+    assert.equal((await h.services.texts.sendLink(callId, ELENA.id, 'outage_status')).kind, 'failed');
+    assert.deepEqual(await places('link'), [0, 0]);
+  });
+
   test('link texts to one number are capped per hour across calls', async () => {
     for (let i = 0; i < 2; i++) {
       const call = await startCall(h);

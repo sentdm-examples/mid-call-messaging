@@ -204,7 +204,7 @@ npm test
 TEST_DATABASE_URL=postgresql://localhost/mid_call_test npm test
 ```
 
-`npm test` reports 838 tests on SQLite (837 pass, 1 skipped) and needs no Sent key or model key. With `TEST_DATABASE_URL` set to a throwaway Postgres database the same suite runs there, and CI runs both. `npm run check` adds the typecheck, lint, prose check and audit.
+`npm test` reports 843 tests on SQLite (842 pass, 1 skipped) and needs no Sent key or model key. With `TEST_DATABASE_URL` set to a throwaway Postgres database the same suite runs there, and CI runs both. `npm run check` adds the typecheck, lint, prose check and audit.
 
 ## Limitations
 
